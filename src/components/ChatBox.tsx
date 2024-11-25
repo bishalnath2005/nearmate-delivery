@@ -6,7 +6,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { database } from "@/lib/firebase";
 import { ref, push, onValue, off } from "firebase/database";
 import { toast } from "sonner";
-import { MessageSquare } from "lucide-react";
+import { MessageSquare, MapPin } from "lucide-react";
 
 type Message = {
   id: string;
@@ -23,22 +23,30 @@ export const ChatBox = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { user } = useAuth();
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
+  const [locationStatus, setLocationStatus] = useState<'loading' | 'success' | 'error'>('loading');
 
   useEffect(() => {
     if (navigator.geolocation) {
+      setLocationStatus('loading');
       navigator.geolocation.getCurrentPosition(
         (position) => {
           setUserLocation({
             lat: position.coords.latitude,
             lng: position.coords.longitude
           });
+          setLocationStatus('success');
           console.log("User location set:", position.coords);
+          toast.success("Location detected successfully");
         },
         (error) => {
           console.error("Error getting location:", error);
+          setLocationStatus('error');
           toast.error("Could not get your location. Chat features may be limited.");
         }
       );
+    } else {
+      setLocationStatus('error');
+      toast.error("Geolocation is not supported by your browser");
     }
 
     const messagesRef = ref(database, 'messages');
@@ -111,12 +119,24 @@ export const ChatBox = () => {
   return (
     <div className="fixed bottom-4 right-4 z-50">
       {!isOpen && (
-        <Button
-          onClick={() => setIsOpen(true)}
-          className="rounded-full w-12 h-12 flex items-center justify-center bg-primary hover:bg-primary/90 shadow-lg"
-        >
-          <MessageSquare className="h-6 w-6" />
-        </Button>
+        <div className="flex flex-col items-end gap-2">
+          <div className={`text-sm px-3 py-1 rounded-full ${
+            locationStatus === 'loading' ? 'bg-yellow-100 text-yellow-800' :
+            locationStatus === 'success' ? 'bg-green-100 text-green-800' :
+            'bg-red-100 text-red-800'
+          }`}>
+            <MapPin className="inline-block mr-1 h-4 w-4" />
+            {locationStatus === 'loading' ? 'Detecting location...' :
+             locationStatus === 'success' ? 'Location active' :
+             'Location error'}
+          </div>
+          <Button
+            onClick={() => setIsOpen(true)}
+            className="rounded-full w-12 h-12 flex items-center justify-center bg-primary hover:bg-primary/90 shadow-lg"
+          >
+            <MessageSquare className="h-6 w-6" />
+          </Button>
+        </div>
       )}
 
       {isOpen && (
