@@ -1,4 +1,4 @@
-import { Food, ShoppingCart, Stethoscope, Package } from "lucide-react";
+import { UtensilsCrossed, ShoppingCart, Stethoscope, Package } from "lucide-react";
 
 type CategoryIconProps = {
   category: "food" | "groceries" | "medicines" | "others";
@@ -7,7 +7,7 @@ type CategoryIconProps = {
 
 export const CategoryIcon = ({ category, size = 24 }: CategoryIconProps) => {
   const icons = {
-    food: Food,
+    food: UtensilsCrossed,
     groceries: ShoppingCart,
     medicines: Stethoscope,
     others: Package,
