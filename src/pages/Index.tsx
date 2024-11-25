@@ -9,6 +9,7 @@ type Category = "food" | "groceries" | "medicines" | "others";
 
 const Index = () => {
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
+  const [showCommunityOrders, setShowCommunityOrders] = useState(false);
 
   const categoryItems = {
     food: [
@@ -101,9 +102,44 @@ const Index = () => {
     ],
   };
 
+  const communityOrders = [
+    {
+      id: 101,
+      title: "Grocery Shopping Help",
+      price: 20,
+      distance: 0.5,
+      category: "groceries" as Category,
+      description: "Need help picking up groceries for elderly neighbor",
+    },
+    {
+      id: 102,
+      title: "Medicine Delivery",
+      price: 15,
+      distance: 0.8,
+      category: "medicines" as Category,
+      description: "Pick up prescription from pharmacy for someone with mobility issues",
+    },
+    {
+      id: 103,
+      title: "Food Delivery Request",
+      price: 18,
+      distance: 1.2,
+      category: "food" as Category,
+      description: "Help deliver dinner to a busy family",
+    },
+  ];
+
   const getItemsToDisplay = () => {
+    if (showCommunityOrders) {
+      return communityOrders;
+    }
     if (!activeCategory) return [];
     return categoryItems[activeCategory] || [];
+  };
+
+  const handleHomeClick = () => {
+    setShowCommunityOrders(!showCommunityOrders);
+    setActiveCategory(null);
   };
 
   return (
@@ -112,7 +148,12 @@ const Index = () => {
         <div className="container py-4">
           <div className="flex items-center justify-between mb-4">
             <h1 className="text-2xl font-bold text-primary">NEAR-ME</h1>
-            <Button variant="ghost" size="icon">
+            <Button 
+              variant="ghost" 
+              size="icon"
+              onClick={handleHomeClick}
+              className={showCommunityOrders ? "bg-primary/10" : ""}
+            >
               <Home className="h-5 w-5" />
             </Button>
           </div>
@@ -121,17 +162,23 @@ const Index = () => {
       </header>
 
       <main className="container py-6">
-        <div className="grid grid-cols-4 gap-4 mb-8">
-          {(["food", "groceries", "medicines", "others"] as Category[]).map((category) => (
-            <CategoryButton
-              key={category}
-              category={category}
-              label={category.charAt(0).toUpperCase() + category.slice(1)}
-              active={activeCategory === category}
-              onClick={() => setActiveCategory(category === activeCategory ? null : category)}
-            />
-          ))}
-        </div>
+        {!showCommunityOrders && (
+          <div className="grid grid-cols-4 gap-4 mb-8">
+            {(["food", "groceries", "medicines", "others"] as Category[]).map((category) => (
+              <CategoryButton
+                key={category}
+                category={category}
+                label={category.charAt(0).toUpperCase() + category.slice(1)}
+                active={activeCategory === category}
+                onClick={() => setActiveCategory(category === activeCategory ? null : category)}
+              />
+            ))}
+          </div>
+        )}
+
+        {showCommunityOrders && (
+          <h2 className="text-xl font-semibold mb-6">Community Delivery Requests</h2>
+        )}
 
         <div className="space-y-4">
           {getItemsToDisplay().map((item) => (
