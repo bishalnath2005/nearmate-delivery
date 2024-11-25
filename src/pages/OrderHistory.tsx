@@ -60,7 +60,7 @@ const OrderHistory = () => {
         <div className="space-y-4">
           {orders.map((order) => (
             <div key={order.id} className="relative">
-              <div className="absolute top-4 right-4 text-sm text-gray-500">
+              <div className="absolute top-4 right-24 text-sm text-gray-500">
                 Ordered on: {new Date(order.date).toLocaleDateString()}
               </div>
               <OrderCard {...order} />
