@@ -140,5 +140,3 @@ export const communityOrders: Item[] = [
     imageUrl: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&h=500&fit=crop",
   },
 ];
-
-<lov-add-dependency>@types/firebase@3.2.1</lov-add-dependency>
