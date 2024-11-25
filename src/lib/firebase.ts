@@ -12,7 +12,7 @@ const firebaseConfig = {
   appId: "1:762542951576:web:af94bb4e2c8f9ce339d4ed",
   measurementId: "G-8GD13JGPGQ",
   databaseURL: `https://${import.meta.env.VITE_FIREBASE_PROJECT_ID || "near-me-8248a"}.firebasedatabase.app`
-} as const;
+};
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
