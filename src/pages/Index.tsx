@@ -3,6 +3,7 @@ import { CategoryButton } from "@/components/CategoryButton";
 import { OrderCard } from "@/components/OrderCard";
 import { Header } from "@/components/Header";
 import { categoryItems, communityOrders } from "@/data/items";
+import { ChatBox } from "@/components/ChatBox";
 
 type Category = "food" | "groceries" | "medicines" | "others";
 
@@ -71,6 +72,8 @@ const Index = () => {
           ))}
         </div>
       </main>
+      
+      <ChatBox />
     </div>
   );
 };
