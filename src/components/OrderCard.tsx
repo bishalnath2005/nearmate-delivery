@@ -22,6 +22,9 @@ export const OrderCard = ({
 }: OrderCardProps) => {
   const { toast } = useToast();
 
+  // Convert price to Rupees (assuming the input is in USD)
+  const priceInRupees = Math.round(price * 83); // Using approximate conversion rate
+
   const handleOrder = () => {
     console.log(`Ordering ${title} from category ${category}`);
     toast({
@@ -56,7 +59,7 @@ export const OrderCard = ({
           <h3 className="font-semibold text-lg">{title}</h3>
           <p className="text-sm text-gray-600">{description}</p>
         </div>
-        <span className="font-bold text-primary">${price}</span>
+        <span className="font-bold text-primary">₹{priceInRupees}</span>
       </div>
       <div className="flex items-center justify-between mt-4">
         <div className="flex items-center text-sm text-gray-500">
