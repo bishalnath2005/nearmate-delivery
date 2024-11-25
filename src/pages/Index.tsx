@@ -7,10 +7,6 @@ import { OrderCard } from "@/components/OrderCard";
 
 type Category = "food" | "groceries" | "medicines" | "others";
 
-const Index = () => {
-  const [activeCategory, setActiveCategory] = useState<Category | null>(null);
-  const [showCommunityOrders, setShowCommunityOrders] = useState(false);
-
   const categoryItems = {
     food: [
       {
@@ -129,6 +125,10 @@ const Index = () => {
     },
   ];
 
+const Index = () => {
+  const [activeCategory, setActiveCategory] = useState<Category | null>(null);
+  const [showCommunityOrders, setShowCommunityOrders] = useState(false);
+
   const getItemsToDisplay = () => {
     if (showCommunityOrders) {
       return communityOrders;
@@ -204,7 +204,11 @@ const Index = () => {
 
         <div className="space-y-4">
           {getItemsToDisplay().map((item) => (
-            <OrderCard key={item.id} {...item} />
+            <OrderCard 
+              key={item.id} 
+              {...item} 
+              isCommunityRequest={showCommunityOrders}
+            />
           ))}
         </div>
       </main>

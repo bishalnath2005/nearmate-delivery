@@ -9,9 +9,17 @@ type OrderCardProps = {
   distance: number;
   category: "food" | "groceries" | "medicines" | "others";
   description: string;
+  isCommunityRequest?: boolean;
 };
 
-export const OrderCard = ({ title, price, distance, category, description }: OrderCardProps) => {
+export const OrderCard = ({ 
+  title, 
+  price, 
+  distance, 
+  category, 
+  description,
+  isCommunityRequest = false 
+}: OrderCardProps) => {
   const { toast } = useToast();
 
   const handleOrder = () => {
@@ -19,6 +27,24 @@ export const OrderCard = ({ title, price, distance, category, description }: Ord
     toast({
       title: "Order Placed!",
       description: `Your order for ${title} has been placed successfully.`,
+      duration: 3000,
+    });
+  };
+
+  const handleAccept = () => {
+    console.log(`Accepting community request: ${title}`);
+    toast({
+      title: "Request Accepted!",
+      description: `You have accepted to help with: ${title}`,
+      duration: 3000,
+    });
+  };
+
+  const handleReject = () => {
+    console.log(`Rejecting community request: ${title}`);
+    toast({
+      title: "Request Rejected",
+      description: `You have declined to help with: ${title}`,
       duration: 3000,
     });
   };
@@ -37,13 +63,33 @@ export const OrderCard = ({ title, price, distance, category, description }: Ord
           <MapPin size={16} className="mr-1" />
           <span>{distance}km away</span>
         </div>
-        <Button 
-          onClick={handleOrder}
-          size="sm"
-          className="ml-4"
-        >
-          Order Now
-        </Button>
+        {isCommunityRequest ? (
+          <div className="flex gap-2">
+            <Button 
+              onClick={handleAccept}
+              size="sm"
+              variant="default"
+              className="bg-green-500 hover:bg-green-600"
+            >
+              Accept
+            </Button>
+            <Button 
+              onClick={handleReject}
+              size="sm"
+              variant="destructive"
+            >
+              Reject
+            </Button>
+          </div>
+        ) : (
+          <Button 
+            onClick={handleOrder}
+            size="sm"
+            className="ml-4"
+          >
+            Order Now
+          </Button>
+        )}
       </div>
     </Card>
   );
