@@ -2,10 +2,10 @@ import { MapPin } from "lucide-react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { useToast } from "./ui/use-toast";
-import { useState } from "react";
-import { PaymentModal } from "./PaymentModal";
+import { useCart } from "@/contexts/CartContext";
 
 type OrderCardProps = {
+  id?: string;
   title: string;
   price: number;
   distance: number;
@@ -16,6 +16,7 @@ type OrderCardProps = {
 };
 
 export const OrderCard = ({ 
+  id = String(Date.now()),
   title, 
   price, 
   distance, 
@@ -25,21 +26,13 @@ export const OrderCard = ({
   isCommunityRequest = false 
 }: OrderCardProps) => {
   const { toast } = useToast();
-  const [showPayment, setShowPayment] = useState(false);
-  const [orderId, setOrderId] = useState("");
+  const { addToCart } = useCart();
 
   const priceInRupees = Math.round(price * 83);
 
-  const handleOrder = () => {
-    const newOrderId = `ORDER-${Math.random().toString(36).substr(2, 9)}`;
-    setOrderId(newOrderId);
-    console.log(`Ordering ${title} from category ${category}`);
-    toast({
-      title: "Order Placed!",
-      description: `Your order for ${title} has been placed successfully.`,
-      duration: 3000,
-    });
-    setShowPayment(true);
+  const handleAddToCart = () => {
+    addToCart({ id, title, price, category, description, imageUrl });
+    console.log(`Adding ${title} to cart`);
   };
 
   const handleAccept = () => {
@@ -61,64 +54,56 @@ export const OrderCard = ({
   };
 
   return (
-    <>
-      <Card className="p-4 hover:shadow-lg transition-shadow animate-fade-in">
-        <div className="flex gap-4">
-          <img 
-            src={imageUrl} 
-            alt={title}
-            className="w-24 h-24 object-cover rounded-lg"
-          />
-          <div className="flex-1">
-            <div className="flex justify-between items-start">
-              <div>
-                <h3 className="font-semibold text-lg">{title}</h3>
-                <p className="text-sm text-gray-600">{description}</p>
-              </div>
-              <span className="font-bold text-primary">₹{priceInRupees}</span>
+    <Card className="p-4 hover:shadow-lg transition-shadow animate-fade-in">
+      <div className="flex gap-4">
+        <img 
+          src={imageUrl} 
+          alt={title}
+          className="w-24 h-24 object-cover rounded-lg"
+        />
+        <div className="flex-1">
+          <div className="flex justify-between items-start">
+            <div>
+              <h3 className="font-semibold text-lg">{title}</h3>
+              <p className="text-sm text-gray-600">{description}</p>
             </div>
-            <div className="flex items-center justify-between mt-4">
-              <div className="flex items-center text-sm text-gray-500">
-                <MapPin size={16} className="mr-1" />
-                <span>{distance}km away</span>
-              </div>
-              {isCommunityRequest ? (
-                <div className="flex gap-2">
-                  <Button 
-                    onClick={handleAccept}
-                    size="sm"
-                    variant="default"
-                    className="bg-green-500 hover:bg-green-600"
-                  >
-                    Accept
-                  </Button>
-                  <Button 
-                    onClick={handleReject}
-                    size="sm"
-                    variant="destructive"
-                  >
-                    Reject
-                  </Button>
-                </div>
-              ) : (
+            <span className="font-bold text-primary">₹{priceInRupees}</span>
+          </div>
+          <div className="flex items-center justify-between mt-4">
+            <div className="flex items-center text-sm text-gray-500">
+              <MapPin size={16} className="mr-1" />
+              <span>{distance}km away</span>
+            </div>
+            {isCommunityRequest ? (
+              <div className="flex gap-2">
                 <Button 
-                  onClick={handleOrder}
+                  onClick={handleAccept}
                   size="sm"
-                  className="ml-4"
+                  variant="default"
+                  className="bg-green-500 hover:bg-green-600"
                 >
-                  Order Now
+                  Accept
                 </Button>
-              )}
-            </div>
+                <Button 
+                  onClick={handleReject}
+                  size="sm"
+                  variant="destructive"
+                >
+                  Reject
+                </Button>
+              </div>
+            ) : (
+              <Button 
+                onClick={handleAddToCart}
+                size="sm"
+                className="ml-4"
+              >
+                Add to Cart
+              </Button>
+            )}
           </div>
         </div>
-      </Card>
-      <PaymentModal
-        isOpen={showPayment}
-        onClose={() => setShowPayment(false)}
-        amount={priceInRupees}
-        orderId={orderId}
-      />
-    </>
+      </div>
+    </Card>
   );
 };

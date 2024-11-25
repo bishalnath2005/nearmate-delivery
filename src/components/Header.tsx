@@ -1,9 +1,12 @@
-import { Home, ArrowLeft, LogOut, History } from "lucide-react";
+import { Home, ArrowLeft, LogOut, History, ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SearchBar } from "@/components/SearchBar";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/components/ui/use-toast";
+import { useState } from "react";
+import { CartModal } from "./CartModal";
+import { useCart } from "@/contexts/CartContext";
 
 type HeaderProps = {
   showBackButton: boolean;
@@ -21,6 +24,8 @@ export const Header = ({
   const { logout } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const [showCart, setShowCart] = useState(false);
+  const { items } = useCart();
 
   const handleLogout = async () => {
     try {
@@ -83,6 +88,19 @@ export const Header = ({
             <Button
               variant="ghost"
               size="icon"
+              onClick={() => setShowCart(true)}
+              className="ml-2 relative"
+            >
+              <ShoppingCart className="h-5 w-5" />
+              {items.length > 0 && (
+                <span className="absolute -top-1 -right-1 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                  {items.length}
+                </span>
+              )}
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
               onClick={handleLogout}
               className="ml-2"
             >
@@ -92,6 +110,7 @@ export const Header = ({
         </div>
         <SearchBar />
       </div>
+      <CartModal isOpen={showCart} onClose={() => setShowCart(false)} />
     </header>
   );
 };
