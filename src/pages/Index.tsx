@@ -10,29 +10,101 @@ type Category = "food" | "groceries" | "medicines" | "others";
 const Index = () => {
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
 
-  // Simulated orders data - in real app, this would come from Firebase
-  const orders = [
-    {
-      id: 1,
-      title: "Grocery Shopping",
-      price: 25,
-      distance: 1.2,
-      category: "groceries" as Category,
-      description: "Need help getting basic groceries from the local store",
-    },
-    {
-      id: 2,
-      title: "Pizza Delivery",
-      price: 15,
-      distance: 0.8,
-      category: "food" as Category,
-      description: "Pick up my pizza order from Domino's",
-    },
-  ];
+  const categoryItems = {
+    food: [
+      {
+        id: 1,
+        title: "Pizza Margherita",
+        price: 15.99,
+        distance: 0.8,
+        category: "food" as Category,
+        description: "Classic Italian pizza with tomato sauce and mozzarella",
+      },
+      {
+        id: 2,
+        title: "Chicken Burger",
+        price: 12.99,
+        distance: 1.2,
+        category: "food" as Category,
+        description: "Grilled chicken burger with fresh vegetables",
+      },
+      {
+        id: 3,
+        title: "Sushi Roll Set",
+        price: 24.99,
+        distance: 1.5,
+        category: "food" as Category,
+        description: "Assorted sushi rolls with wasabi and soy sauce",
+      },
+    ],
+    groceries: [
+      {
+        id: 4,
+        title: "Fresh Vegetables Pack",
+        price: 19.99,
+        distance: 0.5,
+        category: "groceries" as Category,
+        description: "Assorted fresh vegetables including tomatoes, lettuce, and carrots",
+      },
+      {
+        id: 5,
+        title: "Milk and Bread Bundle",
+        price: 8.99,
+        distance: 0.7,
+        category: "groceries" as Category,
+        description: "Fresh milk and whole grain bread",
+      },
+      {
+        id: 6,
+        title: "Fruits Basket",
+        price: 25.99,
+        distance: 1.0,
+        category: "groceries" as Category,
+        description: "Seasonal fruits selection including apples, oranges, and bananas",
+      },
+    ],
+    medicines: [
+      {
+        id: 7,
+        title: "Cold & Flu Medicine",
+        price: 12.99,
+        distance: 0.3,
+        category: "medicines" as Category,
+        description: "Over-the-counter medicine for cold and flu symptoms",
+      },
+      {
+        id: 8,
+        title: "First Aid Kit",
+        price: 29.99,
+        distance: 0.6,
+        category: "medicines" as Category,
+        description: "Basic first aid supplies and bandages",
+      },
+      {
+        id: 9,
+        title: "Pain Relief Tablets",
+        price: 8.99,
+        distance: 0.9,
+        category: "medicines" as Category,
+        description: "Generic pain relief medication",
+      },
+    ],
+    others: [
+      {
+        id: 10,
+        title: "Document Delivery",
+        price: 15,
+        distance: 1.2,
+        category: "others" as Category,
+        description: "Express document delivery service",
+      },
+    ],
+  };
 
-  const filteredOrders = activeCategory
-    ? orders.filter((order) => order.category === activeCategory)
-    : orders;
+  const getItemsToDisplay = () => {
+    if (!activeCategory) return [];
+    return categoryItems[activeCategory] || [];
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -62,8 +134,8 @@ const Index = () => {
         </div>
 
         <div className="space-y-4">
-          {filteredOrders.map((order) => (
-            <OrderCard key={order.id} {...order} />
+          {getItemsToDisplay().map((item) => (
+            <OrderCard key={item.id} {...item} />
           ))}
         </div>
       </main>
