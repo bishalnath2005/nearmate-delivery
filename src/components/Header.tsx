@@ -1,4 +1,4 @@
-import { Home, ArrowLeft, LogOut } from "lucide-react";
+import { Home, ArrowLeft, LogOut, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SearchBar } from "@/components/SearchBar";
 import { useAuth } from "@/contexts/AuthContext";
@@ -41,6 +41,11 @@ export const Header = ({
     }
   };
 
+  const handleOrderHistory = () => {
+    console.log("Navigating to order history");
+    navigate("/order-history");
+  };
+
   return (
     <header className="bg-white shadow-sm">
       <div className="container py-4">
@@ -66,6 +71,14 @@ export const Header = ({
               className={showCommunityOrders ? "bg-primary/10" : ""}
             >
               <Home className="h-5 w-5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleOrderHistory}
+              className="ml-2"
+            >
+              <History className="h-5 w-5" />
             </Button>
             <Button
               variant="ghost"
