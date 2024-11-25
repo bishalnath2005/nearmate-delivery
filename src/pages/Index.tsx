@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Home } from "lucide-react";
+import { Home, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SearchBar } from "@/components/SearchBar";
 import { CategoryButton } from "@/components/CategoryButton";
@@ -142,12 +142,34 @@ const Index = () => {
     setActiveCategory(null);
   };
 
+  const handleBack = () => {
+    if (showCommunityOrders) {
+      setShowCommunityOrders(false);
+    } else if (activeCategory) {
+      setActiveCategory(null);
+    }
+  };
+
+  const showBackButton = showCommunityOrders || activeCategory !== null;
+
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="bg-white shadow-sm">
         <div className="container py-4">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-2xl font-bold text-primary">NEAR-ME</h1>
+            <div className="flex items-center gap-2">
+              {showBackButton && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={handleBack}
+                  className="mr-2"
+                >
+                  <ArrowLeft className="h-5 w-5" />
+                </Button>
+              )}
+              <h1 className="text-2xl font-bold text-primary">NEAR-ME</h1>
+            </div>
             <Button 
               variant="ghost" 
               size="icon"
