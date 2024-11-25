@@ -9,6 +9,7 @@ type OrderCardProps = {
   distance: number;
   category: "food" | "groceries" | "medicines" | "others";
   description: string;
+  imageUrl: string;
   isCommunityRequest?: boolean;
 };
 
@@ -18,6 +19,7 @@ export const OrderCard = ({
   distance, 
   category, 
   description,
+  imageUrl,
   isCommunityRequest = false 
 }: OrderCardProps) => {
   const { toast } = useToast();
@@ -54,45 +56,54 @@ export const OrderCard = ({
 
   return (
     <Card className="p-4 hover:shadow-lg transition-shadow animate-fade-in">
-      <div className="flex justify-between items-start">
-        <div>
-          <h3 className="font-semibold text-lg">{title}</h3>
-          <p className="text-sm text-gray-600">{description}</p>
-        </div>
-        <span className="font-bold text-primary">₹{priceInRupees}</span>
-      </div>
-      <div className="flex items-center justify-between mt-4">
-        <div className="flex items-center text-sm text-gray-500">
-          <MapPin size={16} className="mr-1" />
-          <span>{distance}km away</span>
-        </div>
-        {isCommunityRequest ? (
-          <div className="flex gap-2">
-            <Button 
-              onClick={handleAccept}
-              size="sm"
-              variant="default"
-              className="bg-green-500 hover:bg-green-600"
-            >
-              Accept
-            </Button>
-            <Button 
-              onClick={handleReject}
-              size="sm"
-              variant="destructive"
-            >
-              Reject
-            </Button>
+      <div className="flex gap-4">
+        <img 
+          src={imageUrl} 
+          alt={title}
+          className="w-24 h-24 object-cover rounded-lg"
+        />
+        <div className="flex-1">
+          <div className="flex justify-between items-start">
+            <div>
+              <h3 className="font-semibold text-lg">{title}</h3>
+              <p className="text-sm text-gray-600">{description}</p>
+            </div>
+            <span className="font-bold text-primary">₹{priceInRupees}</span>
           </div>
-        ) : (
-          <Button 
-            onClick={handleOrder}
-            size="sm"
-            className="ml-4"
-          >
-            Order Now
-          </Button>
-        )}
+          <div className="flex items-center justify-between mt-4">
+            <div className="flex items-center text-sm text-gray-500">
+              <MapPin size={16} className="mr-1" />
+              <span>{distance}km away</span>
+            </div>
+            {isCommunityRequest ? (
+              <div className="flex gap-2">
+                <Button 
+                  onClick={handleAccept}
+                  size="sm"
+                  variant="default"
+                  className="bg-green-500 hover:bg-green-600"
+                >
+                  Accept
+                </Button>
+                <Button 
+                  onClick={handleReject}
+                  size="sm"
+                  variant="destructive"
+                >
+                  Reject
+                </Button>
+              </div>
+            ) : (
+              <Button 
+                onClick={handleOrder}
+                size="sm"
+                className="ml-4"
+              >
+                Order Now
+              </Button>
+            )}
+          </div>
+        </div>
       </div>
     </Card>
   );
